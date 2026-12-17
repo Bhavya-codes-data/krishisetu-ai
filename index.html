@@ -109,36 +109,7 @@ item.textContent=message;
 chat.appendChild(item);
 chat.scrollTop=chat.scrollHeight;
 }
-
-function getReply(message){
-const q=message.toLowerCase();
-
-if(q.includes("rain") || q.includes("ಮಳೆ") || q.includes("వర్షం")){
-return "You are asking about rainfall. Please check a trusted local weather forecast before making farming decisions. Live weather updates will be added in a future version.";
-}
-if(q.includes("water") || q.includes("ನೀರು") || q.includes("నీరు")){
-return "You are asking about water availability. Our team aims to provide local water information. Please share your village and water concern through the registration form.";
-}
-if(q.includes("price") || q.includes("market") || q.includes("ಬೆಲೆ") || q.includes("ధర")){
-return "You are asking about market prices. Please check the latest official market information before selling your crops. Live price updates are planned.";
-}
-if(q.includes("price") || q.includes("market") || q.includes("ಬೆಲೆ") || q.includes("ధర")){
-return "You are asking about market prices. Please check the latest official market information before selling your crops. Live price updates are planned.";
-}
-
-if(q.includes("storage") || q.includes("store") || q.includes("ಸಂಗ್ರಹಣೆ") || q.includes("నిల్వ")){
-return "You are asking about crop storage. Please share your crop name, village and storage requirement through the registration form. Local storage facility information will be added in a future version.";
-}
-
-if(q.includes("disease") || q.includes("crop") || q.includes("ರೋಗ") || q.includes("పంట")){
-return "You are asking about crop support. Crop photo analysis is planned for a future version. Please consult a local agricultural officer for urgent crop problems.";
-}
-if(q.includes("disease") || q.includes("crop") || q.includes("ರೋಗ") || q.includes("పంట")){
-return "You are asking about crop support. Crop photo analysis is planned for a future version. Please consult a local agricultural officer for urgent crop problems.";
-}
-return "Thank you for sharing your farming question. This is an early demo and is not connected to a live AI service yet. Please use the registration form to share your problem with our team.";
-}
-
+  
 function sendMessage(){
 const input=document.getElementById("question");
 const message=input.value.trim();
