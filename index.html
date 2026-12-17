@@ -109,7 +109,26 @@ item.textContent=message;
 chat.appendChild(item);
 chat.scrollTop=chat.scrollHeight;
 }
-  
+function getReply(message){
+const text=message.toLowerCase();
+
+if(text.includes("water"))
+return "We understand your water problem. We aim to provide local water availability information.";
+
+if(text.includes("rain"))
+return "Rainfall information can help farmers plan farming activities.";
+
+if(text.includes("storage"))
+return "We aim to help farmers find suitable agricultural storage information.";
+
+if(text.includes("price") || text.includes("market"))
+return "Market price information can help farmers make better selling decisions.";
+
+if(text.includes("crop") || text.includes("disease"))
+return "Please share your crop problem through our registration form so our team can understand your concern.";
+
+return "Thank you for sharing your farming problem. Our team can review your concern through the registration form.";
+}
 function sendMessage(){
 const input=document.getElementById("question");
 const message=input.value.trim();
