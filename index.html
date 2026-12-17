@@ -6,60 +6,77 @@
 <title>KrishiSetu AI | Smart Farming Support</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f8f1;color:#203526}
-header{background:#155d36;color:white;padding:22px 16px;text-align:center}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f8f1;color:#203526;line-height:1.5}
+header{background:#155d36;color:white;padding:26px 15px;text-align:center}
 header h1{margin:0;font-size:29px}
-header p{margin:8px 0 0}
-nav{background:#e1efdf;padding:13px;text-align:center}
-nav a{color:#155d36;text-decoration:none;font-weight:bold;margin:0 10px}
-main{max-width:850px;margin:auto;padding:18px}
-section{background:white;padding:20px;margin:18px 0;border-radius:14px;box-shadow:0 2px 10px #00000010}
+nav{background:#10482b;padding:13px;text-align:center;position:sticky;top:0;z-index:5}
+nav a{color:white;text-decoration:none;margin:0 9px;font-weight:bold;font-size:13px}
+section{padding:22px 15px;max-width:850px;margin:auto}
 h2{color:#155d36}
-.hero{text-align:center;background:#e5f2df}
-.hero h2{font-size:26px}
-.btn{display:inline-block;background:#187442;color:white;padding:12px 18px;border:0;border-radius:8px;text-decoration:none;font-weight:bold;cursor:pointer;margin:4px}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #cbd8cb;border-radius:8px;font-size:16px}
-#chat{height:220px;overflow:auto;background:#f5f8f3;padding:12px;border-radius:8px;margin:12px 0}
-.msg{padding:10px;margin:8px 0;border-radius:9px;line-height:1.4}
-.user{background:#dcefdc;text-align:right}
-.bot{background:#e9edf0}
-.small{font-size:13px;color:#647367;line-height:1.5}
-footer{text-align:center;background:#155d36;color:white;padding:20px;margin-top:25px}
+.card{background:white;padding:19px;border-radius:13px;margin:14px 0;box-shadow:0 2px 9px #00000012}
+button,.btn{background:#176b3d;color:white;border:0;border-radius:8px;padding:12px 17px;font-size:15px;cursor:pointer;margin:5px;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#10482b}
+input,select,textarea{width:100%;padding:12px;border:1px solid #b8cbb9;border-radius:7px;margin:7px 0;font-size:15px}
+textarea{min-height:85px}
+.chatbox{background:#f0f6ee;padding:14px;border-radius:10px;min-height:75px;white-space:pre-wrap;margin:12px 0}
+.small{font-size:13px;color:#607365}
+footer{text-align:center;background:#155d36;color:white;padding:20px}
+.call-screen{background:#153d2a;color:white;text-align:center;padding:25px 15px;border-radius:15px}
+.call-screen h3{font-size:24px}
+.call-status{font-size:14px;color:#d7efdc}
+.call-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}
+.answer{background:#168746}
+.end{background:#c63b3b}
+.hidden{display:none!important}
+.problem-buttons{display:flex;flex-wrap:wrap;gap:5px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>🌱 KrishiSetu AI</h1>
-<p>Connecting Farmers with Smart Solutions</p>
+<p>Smart Farming Support for Every Farmer</p>
+<p>ನಿಮ್ಮ ಕೃಷಿಗೆ ಡಿಜಿಟಲ್ ಸಹಾಯ</p>
 </header>
 
 <nav>
 <a href="#home">Home</a>
+<a href="#features">Features</a>
 <a href="#register">Register</a>
-<a href="#assistant">Ask Assistant</a>
+<a href="#assistant">Assistant</a>
+<a href="#call">Call Demo</a>
 </nav>
 
-<main>
+<section id="home">
+<div class="card">
+<h2>Welcome to KrishiSetu AI</h2>
+<p>KrishiSetu AI is a proposed digital farming support platform designed to help farmers access information about water availability, rainfall, crop problems, storage and market prices.</p>
+<p>Our goal is to make farming support easier through regional-language communication and accessible technology.</p>
+</div>
+</section>
 
-<section class="hero" id="home">
-<h2>Your Farming Problems, Our Priority!</h2>
-<p>Explore a technology-based initiative to support farmers with water, rainfall, crops, storage and market information.</p>
-<a class="btn" href="#register">Farmer Registration</a>
+<section id="features">
+<h2>Our Features</h2>
+<div class="card"><h3>💧 Water Support</h3><p>Share local water availability and irrigation concerns.</p></div>
+<div class="card"><h3>🌧️ Rainfall Information</h3><p>Access weather information and rainfall guidance.</p></div>
+<div class="card"><h3>🌾 Crop Support</h3><p>Share crop-related problems and seek guidance.</p></div>
+<div class="card"><h3>📦 Storage and Market Information</h3><p>Understand storage options and market prices.</p></div>
+<div class="card"><h3>📞 Keypad Phone Support</h3><p>A proposed voice-based helpline concept for farmers without smartphones.</p></div>
 </section>
 
 <section id="register">
-<h2>📝 Farmer Registration</h2>
-<p>Share your farming problems with our team.</p>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeKYEBB67G9iHUxQL_Lr6IlJs5bDP9_Nq2FmmPm1FbujeLmZw/viewform?usp=dialog" target="_blank" rel="noopener">Open Registration Form</a>
-<p class="small">Your details will help our team understand farmers' needs. Submitting the form does not guarantee immediate assistance.</p>
+<h2>Farmer Registration</h2>
+<div class="card">
+<p>Register your farming concern using our form.</p>
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeKYEBB67G9iHUxQL_Lr6IlJs5bDP9_Nq2FmmPm1FbujeLmZw/viewform?usp=dialog" target="_blank">Open Farmer Registration Form</a>
+<p class="small">Your submitted details are collected through the linked Google Form.</p>
+</div>
 </section>
 
 <section id="assistant">
-<h2>🎙️ Talk to KrishiSetu AI</h2>
-<p>Choose your language and try the voice and chat interface.</p>
-
-<label for="language">Select your language</label>
+<h2>KrishiSetu AI Assistant</h2>
+<div class="card">
+<label>Choose language</label>
 <select id="language">
 <option value="en-IN">English</option>
 <option value="kn-IN">Kannada</option>
@@ -68,205 +85,262 @@ footer{text-align:center;background:#155d36;color:white;padding:20px;margin-top:
 <option value="hi-IN">Hindi</option>
 <option value="ml-IN">Malayalam</option>
 </select>
+<label>Type your farming question</label>
+<textarea id="question" placeholder="Example: I have a water problem in my village"></textarea>
+<button onclick="sendMessage()">Send Message</button>
+<button onclick="startVoice()">🎤 Speak</button>
+<div class="chatbox" id="chatOutput">Welcome! Ask a farming question.</div>
+<button onclick="speakReply()">🔊 Listen to Reply</button>
+<p class="small">Educational demo with sample responses. It is not connected to a live AI service.</p>
+</div>
+</section>
 
-<div id="chat">
-<div class="msg bot">Welcome to KrishiSetu AI! Type or speak a farming question to try this demo.</div>
+<section id="call">
+<h2>📞 Keypad Phone – AI Call Demo</h2>
+<div class="card">
+<p>This interactive simulation demonstrates how a farmer using a basic keypad phone could communicate with a proposed KrishiSetu AI voice helpline.</p>
+<div class="call-screen">
+<h3>📞 KrishiSetu AI</h3>
+<p id="callStatus" class="call-status">Ready for demo call</p>
+<p id="callPrompt">Farmer Helpline Simulation</p>
+<div class="call-actions">
+<button class="answer" id="startCall" onclick="startCall()">☎ Start Demo Call</button>
+<button class="answer hidden" id="answerCall" onclick="answerCall()">Answer Call</button>
+<button class="end hidden" id="endCall" onclick="endCall()">End Call</button>
+</div>
 </div>
 
-<input id="question" type="text" placeholder="Type your farming question...">
-<button class="btn" onclick="sendMessage()">Send Message</button>
-<button class="btn" onclick="startVoice()">🎤 Speak</button>
-
-<p class="small" id="voiceStatus">Voice input depends on your browser and device support.</p>
-<p class="small">Demo notice: Replies are sample guidance, not live AI-generated advice.</p>
+<div id="callConversation" class="hidden">
+<h3>Farmer's problem</h3>
+<p>Select a problem to continue the simulated conversation:</p>
+<div class="problem-buttons">
+<button onclick="callProblem('water')">Water shortage</button>
+<button onclick="callProblem('rain')">Rainfall</button>
+<button onclick="callProblem('crop')">Crop problem</button>
+<button onclick="callProblem('storage')">Storage</button>
+<button onclick="callProblem('market')">Market prices</button>
+</div>
+<label>Call language</label>
+<select id="callLanguage" onchange="changeCallLanguage()">
+<option value="en-IN">English</option>
+<option value="kn-IN">Kannada</option>
+<option value="te-IN">Telugu</option>
+<option value="ta-IN">Tamil</option>
+<option value="hi-IN">Hindi</option>
+<option value="ml-IN">Malayalam</option>
+</select>
+<div class="chatbox" id="callReply">Namaskara! Welcome to KrishiSetu AI. Please tell us your farming problem.</div>
+<button onclick="repeatCallReply()">🔊 Repeat Voice</button>
+</div>
+<p class="small">SIMULATED CALL ONLY – No real telephone connection is made. Spoken output depends on browser and device voice support.</p>
+</div>
 </section>
-
-<section>
-<h2>🌾 Our Goals</h2>
-<ul>
-<li>Water availability and rainfall information</li>
-<li>Crop disease assistance</li>
-<li>Weather updates</li>
-<li>Agricultural storage information</li>
-<li>Market price information</li>
-<li>Support in regional languages</li>
-</ul>
-</section>
-
-</main>
 
 <footer>
-<strong>KrishiSetu AI</strong>
-<p>Technology for Farmers. Solutions for Agriculture.</p>
+<p><strong>KrishiSetu AI</strong></p>
+<p>Technology for accessible and informed farming support.</p>
+<p>Student Project Demonstration</p>
 </footer>
 
 <script>
 const REPORTS_API_URL = "https://script.google.com/macros/s/AKfycbzzY1fIXxFgboMpsCd8YoXQHgS6Ooxt0_2IfHo_GXzC-SUMHT7AKBunVKCNEVFTrPKZ/exec";
 
 let farmerReports = [];
+let currentReply = "";
+let lastCallReply = "";
+let callActive = false;
+let callAnswered = false;
 
-async function loadFarmerReports(){
-  try{
-    const response = await fetch(REPORTS_API_URL);
-    if(!response.ok) throw new Error("Could not load reports");
-    const data = await response.json();
-    farmerReports = Array.isArray(data.reports) ? data.reports : [];
-    console.log("Farmer reports loaded:", farmerReports.length);
-  }catch(error){
-    console.log("Farmer reports are not available:", error);
-  }
+function loadFarmerReports(){
+ fetch(REPORTS_API_URL)
+ .then(r=>r.json())
+ .then(data=>{
+   farmerReports=Array.isArray(data)?data:(data.rows||[]);
+   console.log("Report data loaded:",farmerReports.length);
+ })
+ .catch(error=>console.log("Reports connection unavailable:",error));
+}
+loadFarmerReports();
+
+const replies={
+water:{
+"en-IN":"We understand your village is facing a water shortage. Please share your location and irrigation needs with the local agriculture or water department. This demo cannot measure actual groundwater availability.",
+"kn-IN":"ನಿಮ್ಮ ಗ್ರಾಮದಲ್ಲಿ ನೀರಿನ ಕೊರತೆ ಇದೆ ಎಂದು ಅರ್ಥವಾಗಿದೆ. ಸ್ಥಳೀಯ ಕೃಷಿ ಅಥವಾ ನೀರಾವರಿ ಇಲಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ. ಈ ಡೆಮೊ ನಿಜವಾದ ಅಂತರ್ಜಲ ಮಟ್ಟವನ್ನು ಅಳೆಯುವುದಿಲ್ಲ.",
+"te-IN":"మీ గ్రామంలో నీటి కొరత ఉందని అర్థమైంది. స్థానిక వ్యవసాయ లేదా నీటిపారుదల శాఖను సంప్రదించండి.",
+"ta-IN":"உங்கள் கிராமத்தில் தண்ணீர் பற்றாக்குறை இருப்பதை புரிந்துகொள்கிறோம். உள்ளூர் வேளாண்மை அல்லது நீர்ப்பாசனத் துறையை அணுகவும்.",
+"hi-IN":"आपके गाँव में पानी की कमी है। कृपया स्थानीय कृषि या सिंचाई विभाग से संपर्क करें।",
+"ml-IN":"നിങ്ങളുടെ ഗ്രാമത്തിൽ ജലക്ഷാമമുണ്ടെന്ന് മനസ്സിലാക്കുന്നു. പ്രാദേശിക കൃഷി അല്ലെങ്കിൽ ജലസേചന വകുപ്പുമായി ബന്ധപ്പെടുക."
+},
+rain:{
+"en-IN":"For rainfall updates, check your local weather forecast and official agricultural advisories. Weather predictions can change.",
+"kn-IN":"ಮಳೆಯ ಮಾಹಿತಿಗಾಗಿ ಸ್ಥಳೀಯ ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ ಮತ್ತು ಅಧಿಕೃತ ಕೃಷಿ ಸಲಹೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+"te-IN":"వర్షపాతం సమాచారం కోసం స్థానిక వాతావరణ సూచనలు మరియు అధికారిక వ్యవసాయ సలహాలను చూడండి.",
+"ta-IN":"மழை தகவல்களுக்கு உள்ளூர் வானிலை முன்னறிவிப்பையும் அதிகாரப்பூர்வ வேளாண்மை ஆலோசனைகளையும் பார்க்கவும்.",
+"hi-IN":"बारिश की जानकारी के लिए स्थानीय मौसम पूर्वानुमान और आधिकारिक कृषि सलाह देखें।",
+"ml-IN":"മഴയുടെ വിവരങ്ങൾക്ക് പ്രാദേശിക കാലാവസ്ഥാ പ്രവചനവും ഔദ്യോഗിക കാർഷിക നിർദ്ദേശങ്ങളും പരിശോധിക്കുക."
+},
+crop:{
+"en-IN":"Please describe the crop symptoms or consult your local agricultural extension officer. A photograph and crop details can help with further assessment.",
+"kn-IN":"ಬೆಳೆಯ ಲಕ್ಷಣಗಳನ್ನು ವಿವರಿಸಿ ಅಥವಾ ಸ್ಥಳೀಯ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ. ಬೆಳೆ ವಿವರಗಳು ಮತ್ತು ಫೋಟೋ ಪರಿಶೀಲನೆಗೆ ಸಹಾಯ ಮಾಡಬಹುದು.",
+"te-IN":"పంట లక్షణాలను వివరించండి లేదా స్థానిక వ్యవసాయ అధికారిని సంప్రదించండి.",
+"ta-IN":"பயிரின் அறிகுறிகளை விவரிக்கவும் அல்லது உள்ளூர் வேளாண்மை அலுவலரை அணுகவும்.",
+"hi-IN":"कृपया फसल के लक्षण बताएँ या स्थानीय कृषि अधिकारी से संपर्क करें।",
+"ml-IN":"വിളയുടെ ലക്ഷണങ്ങൾ വിവരിക്കുക അല്ലെങ്കിൽ പ്രാദേശിക കൃഷി ഉദ്യോഗസ്ഥനെ സമീപിക്കുക."
+},
+storage:{
+"en-IN":"Please contact nearby regulated warehouses or farmer producer organisations to ask about available storage facilities and charges.",
+"kn-IN":"ಸಂಗ್ರಹಣಾ ಸೌಲಭ್ಯ ಮತ್ತು ಶುಲ್ಕಗಳಿಗಾಗಿ ಹತ್ತಿರದ ಗೋದಾಮು ಅಥವಾ ರೈತ ಉತ್ಪಾದಕ ಸಂಸ್ಥೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+"te-IN":"నిల్వ సదుపాయాలు మరియు ఛార్జీల కోసం సమీప గోదాములు లేదా రైతు ఉత్పత్తిదారుల సంస్థలను సంప్రదించండి.",
+"ta-IN":"சேமிப்பு வசதிகள் மற்றும் கட்டணங்களுக்கு அருகிலுள்ள கிடங்குகள் அல்லது விவசாயிகள் அமைப்புகளை அணுகவும்.",
+"hi-IN":"भंडारण की सुविधा और शुल्क जानने के लिए नजदीकी गोदाम या किसान उत्पादक संगठन से संपर्क करें।",
+"ml-IN":"സംഭരണ സൗകര്യങ്ങളും നിരക്കുകളും അറിയാൻ സമീപത്തെ ഗോഡൗണുകളെയോ കർഷക ഉൽപ്പാദക സംഘടനകളെയോ സമീപിക്കുക."
+},
+market:{
+"en-IN":"Check current prices in nearby regulated markets before selling. Prices vary by market, quality and date.",
+"kn-IN":"ಮಾರಾಟಕ್ಕೂ ಮೊದಲು ಹತ್ತಿರದ ಕೃಷಿ ಮಾರುಕಟ್ಟೆಯ ಇಂದಿನ ಬೆಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. ಬೆಲೆಗಳು ಬದಲಾಗಬಹುದು.",
+"te-IN":"విక్రయించే ముందు సమీప మార్కెట్‌లో ప్రస్తుత ధరలను తనిఖీ చేయండి. ధరలు మారవచ్చు.",
+"ta-IN":"விற்பனைக்கு முன் அருகிலுள்ள சந்தையின் தற்போதைய விலைகளைச் சரிபார்க்கவும்.",
+"hi-IN":"बेचने से पहले नजदीकी मंडी के वर्तमान भाव जाँचें। कीमतें बदल सकती हैं।",
+"ml-IN":"വിൽക്കുന്നതിന് മുമ്പ് സമീപത്തെ വിപണിയിലെ നിലവിലെ വില പരിശോധിക്കുക. വിലകൾ മാറാം."
+}
+};
+
+function getTopic(text){
+ let q=text.toLowerCase();
+ if(/water|ನೀರು|నీరు|தண்ணீர்|पानी|വെള്ളം/.test(q))return "water";
+ if(/rain|ಮಳೆ|వర్షం|மழை|बारिश|മഴ/.test(q))return "rain";
+ if(/crop|plant|ಬೆಳೆ|పంట|பயிர்|फसल|വിള/.test(q))return "crop";
+ if(/storage|store|ಗೋದಾಮು|నిల్వ|சேமிப்பு|भंडारण|സംഭരണം/.test(q))return "storage";
+ if(/market|price|ಮಾರುಕಟ್ಟೆ|ధర|விலை|बाजार|വില/.test(q))return "market";
+ return "general";
 }
 
-function addMessage(message,type){
-  const chat = document.getElementById("chat");
-  const item = document.createElement("div");
-  item.className = "msg " + type;
-  item.textContent = message;
-  chat.appendChild(item);
-  chat.scrollTop = chat.scrollHeight;
-}
-
-function getReply(message){
-  const text = message.toLowerCase();
-  const lang = document.getElementById("language").value;
-
-  const replies = {
-    "en-IN":{
-      water:"Water shortage is an important farming concern. Please share your village name through our registration form so our team can understand the issue.",
-      rain:"Rainfall information helps farmers plan agricultural activities. Please check local weather updates before making farming decisions.",
-      crop:"Please describe your crop problem and share it through the registration form. This demo cannot diagnose crop diseases.",
-      storage:"We understand storage is a concern. Our team can review your reported storage needs.",
-      market:"Market prices can vary by location and date. Please check the latest local market information before selling.",
-      general:"Thank you for contacting KrishiSetu AI. Please share more details through our farmer registration form."
-    },
-    "kn-IN":{
-      water:"ನೀರಿನ ಕೊರತೆ ಕೃಷಿಯಲ್ಲಿ ಪ್ರಮುಖ ಸಮಸ್ಯೆಯಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಗ್ರಾಮದ ವಿವರಗಳನ್ನು ನೋಂದಣಿ ಫಾರ್ಮ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ.",
-      rain:"ಮಳೆಯ ಮಾಹಿತಿ ರೈತರಿಗೆ ಕೃಷಿ ಯೋಜನೆ ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಸ್ಥಳೀಯ ಹವಾಮಾನ ಮಾಹಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.",
-      crop:"ನಿಮ್ಮ ಬೆಳೆ ಸಮಸ್ಯೆಯನ್ನು ನೋಂದಣಿ ಫಾರ್ಮ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ. ಈ ಡೆಮೊ ರೋಗವನ್ನು ಪತ್ತೆಹಚ್ಚುವುದಿಲ್ಲ.",
-      storage:"ಬೆಳೆ ಸಂಗ್ರಹಣೆ ಸಮಸ್ಯೆಯನ್ನು ನಾವು ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೇವೆ. ದಯವಿಟ್ಟು ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.",
-      market:"ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕದ ಪ್ರಕಾರ ಬದಲಾಗುತ್ತವೆ. ಇತ್ತೀಚಿನ ಸ್ಥಳೀಯ ಬೆಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
-      general:"ಕೃಷಿಸೇತು AI ಸಂಪರ್ಕಿಸಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ದಯವಿಟ್ಟು ನೋಂದಣಿ ಫಾರ್ಮ್‌ನಲ್ಲಿ ಹೆಚ್ಚಿನ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ."
-    },
-    "te-IN":{
-      water:"నీటి కొరత వ్యవసాయంలో ముఖ్యమైన సమస్య. దయచేసి మీ గ్రామ వివరాలను నమోదు ఫారమ్‌లో పంచుకోండి.",
-      rain:"వర్షపాతం సమాచారం రైతులకు వ్యవసాయ ప్రణాళికలో సహాయపడుతుంది. స్థానిక వాతావరణ సమాచారాన్ని పరిశీలించండి.",
-      crop:"మీ పంట సమస్యను నమోదు ఫారమ్‌లో వివరించండి. ఈ డెమో పంట వ్యాధులను నిర్ధారించదు.",
-      storage:"పంట నిల్వ సమస్యను మేము అర్థం చేసుకున్నాము. దయచేసి వివరాలను పంచుకోండి.",
-      market:"మార్కెట్ ధరలు ప్రాంతం మరియు తేదీని బట్టి మారుతాయి. తాజా స్థానిక ధరలను తనిఖీ చేయండి.",
-      general:"KrishiSetu AIని సంప్రదించినందుకు ధన్యవాదాలు. దయచేసి నమోదు ఫారమ్‌లో మరిన్ని వివరాలు ఇవ్వండి."
-    },
-    "ta-IN":{
-      water:"தண்ணீர் பற்றாக்குறை விவசாயத்தில் முக்கியமான பிரச்சினை. உங்கள் கிராம விவரங்களை பதிவு படிவத்தில் பகிரவும்.",
-      rain:"மழை தகவல் விவசாய திட்டமிடலுக்கு உதவும். உள்ளூர் வானிலை தகவலை சரிபார்க்கவும்.",
-      crop:"உங்கள் பயிர் பிரச்சினையை பதிவு படிவத்தில் பகிரவும். இந்த டெமோ நோயை கண்டறியாது.",
-      storage:"பயிர் சேமிப்பு பிரச்சினையை நாங்கள் புரிந்துகொள்கிறோம். விவரங்களை பகிரவும்.",
-      market:"சந்தை விலைகள் இடம் மற்றும் தேதியைப் பொறுத்து மாறும். சமீபத்திய உள்ளூர் விலைகளை சரிபார்க்கவும்.",
-      general:"KrishiSetu AIயை தொடர்புகொண்டதற்கு நன்றி. பதிவு படிவத்தில் கூடுதல் விவரங்களை பகிரவும்."
-    },
-    "hi-IN":{
-      water:"पानी की कमी खेती की एक महत्वपूर्ण समस्या है। कृपया अपने गाँव की जानकारी पंजीकरण फॉर्म में दें।",
-      rain:"बारिश की जानकारी किसानों को खेती की योजना बनाने में मदद करती है। स्थानीय मौसम जानकारी देखें।",
-      crop:"अपनी फसल की समस्या पंजीकरण फॉर्म में बताएं। यह डेमो बीमारी की पहचान नहीं करता।",
-      storage:"हम फसल भंडारण की समस्या समझते हैं। कृपया अधिक जानकारी साझा करें।",
-      market:"बाजार भाव स्थान और तारीख के अनुसार बदलते हैं। नवीनतम स्थानीय भाव जाँचें।",
-      general:"KrishiSetu AI से संपर्क करने के लिए धन्यवाद। कृपया पंजीकरण फॉर्म में अधिक जानकारी दें।"
-    },
-    "ml-IN":{
-      water:"ജലക്ഷാമം കൃഷിയിലെ പ്രധാന പ്രശ്നമാണ്. നിങ്ങളുടെ ഗ്രാമത്തിന്റെ വിവരങ്ങൾ രജിസ്ട്രേഷൻ ഫോമിൽ നൽകുക.",
-      rain:"മഴയുടെ വിവരം കൃഷി ആസൂത്രണം ചെയ്യാൻ സഹായിക്കുന്നു. പ്രാദേശിക കാലാവസ്ഥ പരിശോധിക്കുക.",
-      crop:"നിങ്ങളുടെ വിള പ്രശ്നം രജിസ്ട്രേഷൻ ഫോമിൽ പങ്കിടുക. ഈ ഡെമോ രോഗനിർണയം നടത്തുന്നില്ല.",
-      storage:"വിള സംഭരണ പ്രശ്നം ഞങ്ങൾ മനസ്സിലാക്കുന്നു. കൂടുതൽ വിവരങ്ങൾ പങ്കിടുക.",
-      market:"വിപണി വിലകൾ സ്ഥലവും തീയതിയും അനുസരിച്ച് മാറും. ഏറ്റവും പുതിയ പ്രാദേശിക വില പരിശോധിക്കുക.",
-      general:"KrishiSetu AIയെ സമീപിച്ചതിന് നന്ദി. രജിസ്ട്രേഷൻ ഫോമിൽ കൂടുതൽ വിവരങ്ങൾ നൽകുക."
-    }
-  };
-
-  let topic = "general";
-
-  if(/water|నీరు|నీటి|ನೀರು|ನೀರಿನ|தண்ணீர்|நீர்|पानी|जल|വെള്ളം|ജലം/i.test(text)){
-    topic = "water";
-  }else if(/rain|వర్షం|వర్ష|ಮಳೆ|மழை|बारिश|वर्षा|മഴ/i.test(text)){
-    topic = "rain";
-  }else if(/crop|disease|పంట|వ్యాధి|ಬೆಳೆ|ರೋಗ|பயிர்|நோய்|फसल|रोग|വിള|രോഗം/i.test(text)){
-    topic = "crop";
-  }else if(/storage|సంగ్రహ|నిల్వ|ಸಂಗ್ರಹ|ಸಂಗ್ರಹಣೆ|சேமிப்பு|भंडारण|சேமிப்பு|സംഭരണം/i.test(text)){
-    topic = "storage";
-  }else if(/price|market|ధర|మార్కెట్|ಬೆಲೆ|ಮಾರುಕಟ್ಟೆ|விலை|சந்தை|भाव|बाजार|വില|വിപണി/i.test(text)){
-    topic = "market";
-  }
-
-  return replies[lang][topic];
+function getReply(text,lang){
+ let topic=getTopic(text);
+ if(topic==="general"){
+ const general={
+ "en-IN":"Thank you for sharing your farming question. Please describe whether your concern is about water, rainfall, crop health, storage or market prices.",
+ "kn-IN":"ನಿಮ್ಮ ಕೃಷಿ ಪ್ರಶ್ನೆಯನ್ನು ಹಂಚಿಕೊಂಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ನೀರು, ಮಳೆ, ಬೆಳೆ, ಸಂಗ್ರಹಣೆ ಅಥವಾ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳ ಬಗ್ಗೆ ತಿಳಿಸಿ.",
+ "te-IN":"మీ వ్యవసాయ ప్రశ్నను పంచుకున్నందుకు ధన్యవాదాలు. నీరు, వర్షం, పంట, నిల్వ లేదా మార్కెట్ ధరల గురించి వివరించండి.",
+ "ta-IN":"உங்கள் விவசாயக் கேள்வியைப் பகிர்ந்ததற்கு நன்றி. தண்ணீர், மழை, பயிர், சேமிப்பு அல்லது சந்தை விலை பற்றி தெரிவிக்கவும்.",
+ "hi-IN":"अपना कृषि प्रश्न साझा करने के लिए धन्यवाद। पानी, बारिश, फसल, भंडारण या बाजार भाव के बारे में बताएं।",
+ "ml-IN":"നിങ്ങളുടെ കാർഷിക ചോദ്യം പങ്കുവെച്ചതിന് നന്ദി. വെള്ളം, മഴ, വിള, സംഭരണം അല്ലെങ്കിൽ വിപണിവിലയെക്കുറിച്ച് വിവരിക്കുക."
+ };
+ return general[lang]||general["en-IN"];
+ }
+ return replies[topic][lang]||replies[topic]["en-IN"];
 }
 
 function sendMessage(){
-  const input = document.getElementById("question");
-  const message = input.value.trim();
-
-  if(!message) return;
-
-  addMessage(message,"user");
-
-  const reply = getReply(message);
-  addMessage(reply,"bot");
-  speak(reply);
-
-  input.value = "";
+ let q=document.getElementById("question").value.trim();
+ if(!q){document.getElementById("chatOutput").textContent="Please type your farming question first.";return;}
+ currentReply=getReply(q,document.getElementById("language").value);
+ document.getElementById("chatOutput").textContent="You: "+q+"\n\nKrishiSetu AI: "+currentReply;
 }
 
-function speak(message){
-  if(!("speechSynthesis" in window)){
-    document.getElementById("voiceStatus").textContent =
-      "Speech output is not supported in this browser.";
-    return;
-  }
+function speakText(text,lang){
+ if(!("speechSynthesis" in window)){
+ alert("Speech output is not supported in this browser.");
+ return;
+ }
+ speechSynthesis.cancel();
+ let utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=lang;
+ utterance.rate=0.9;
+ speechSynthesis.speak(utterance);
+}
 
-  window.speechSynthesis.cancel();
-
-  const speech = new SpeechSynthesisUtterance(message);
-  speech.lang = document.getElementById("language").value;
-  window.speechSynthesis.speak(speech);
+function speakReply(){
+ if(!currentReply){alert("Please send a message first.");return;}
+ speakText(currentReply,document.getElementById("language").value);
 }
 
 function startVoice(){
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if(!Recognition){
-    document.getElementById("voiceStatus").textContent =
-      "Voice input is not supported. Please type your question.";
-    return;
-  }
-
-  const recognition = new Recognition();
-  recognition.lang = document.getElementById("language").value;
-
-  recognition.onstart = function(){
-    document.getElementById("voiceStatus").textContent =
-      "Listening... Speak now.";
-  };
-
-  recognition.onresult = function(event){
-    document.getElementById("question").value =
-      event.results[0][0].transcript;
-    document.getElementById("voiceStatus").textContent =
-      "Speech captured. Tap Send Message.";
-  };
-
-  recognition.onerror = function(){
-    document.getElementById("voiceStatus").textContent =
-      "Could not capture speech. Please try again or type your question.";
-  };
-
-  recognition.onend = function(){
-    if(document.getElementById("voiceStatus").textContent === "Listening... Speak now."){
-      document.getElementById("voiceStatus").textContent = "Voice input ended.";
-    }
-  };
-
-  recognition.start();
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert("Voice input is not supported here. Please use Chrome or type your question.");return;}
+ let recognition=new SR();
+ recognition.lang=document.getElementById("language").value;
+ recognition.onresult=function(event){
+  document.getElementById("question").value=event.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.onerror=function(){
+  document.getElementById("chatOutput").textContent="Could not capture speech. Please try again or type your question.";
+ };
+ recognition.start();
 }
 
-loadFarmerReports();
-</script>
+function startCall(){
+ callActive=true;
+ callAnswered=false;
+ document.getElementById("callStatus").textContent="Incoming call simulation...";
+ document.getElementById("callPrompt").textContent="KrishiSetu AI is calling the farmer";
+ document.getElementById("startCall").classList.add("hidden");
+ document.getElementById("answerCall").classList.remove("hidden");
+ document.getElementById("endCall").classList.remove("hidden");
+}
 
+function answerCall(){
+ if(!callActive)return;
+ callAnswered=true;
+ document.getElementById("callStatus").textContent="Call connected – Demo";
+ document.getElementById("callPrompt").textContent="You are now connected to KrishiSetu AI";
+ document.getElementById("answerCall").classList.add("hidden");
+ document.getElementById("callConversation").classList.remove("hidden");
+ let lang=document.getElementById("callLanguage").value;
+ let greetings={
+ "en-IN":"Welcome to KrishiSetu AI. Please tell us your farming problem.",
+ "kn-IN":"ಕೃಷಿಸೇತು AI ಗೆ ಸ್ವಾಗತ. ನಿಮ್ಮ ಕೃಷಿ ಸಮಸ್ಯೆಯನ್ನು ತಿಳಿಸಿ.",
+ "te-IN":"కృషిసేతు AI కి స్వాగతం. మీ వ్యవసాయ సమస్యను చెప్పండి.",
+ "ta-IN":"கிருஷிசேது AI-க்கு வரவேற்கிறோம். உங்கள் விவசாயப் பிரச்சினையைச் சொல்லுங்கள்.",
+ "hi-IN":"कृषिसेतु AI में आपका स्वागत है। कृपया अपनी खेती की समस्या बताएं।",
+ "ml-IN":"കൃഷിസേതു AI-യിലേക്ക് സ്വാഗതം. നിങ്ങളുടെ കൃഷി പ്രശ്നം പറയൂ."
+ };
+ lastCallReply=greetings[lang]||greetings["en-IN"];
+ document.getElementById("callReply").textContent=lastCallReply;
+ speakText(lastCallReply,lang);
+}
+
+function callProblem(topic){
+ if(!callAnswered)return;
+ let lang=document.getElementById("callLanguage").value;
+ let response=replies[topic][lang]||replies[topic]["en-IN"];
+ lastCallReply=response;
+ document.getElementById("callReply").textContent="Farmer's concern: "+topic+"\n\nKrishiSetu AI: "+response;
+ speakText(response,lang);
+}
+
+function changeCallLanguage(){
+ if(!callAnswered)return;
+ let lang=document.getElementById("callLanguage").value;
+ let greetings={
+ "en-IN":"Welcome to KrishiSetu AI. Please tell us your farming problem.",
+ "kn-IN":"ಕೃಷಿಸೇತು AI ಗೆ ಸ್ವಾಗತ. ನಿಮ್ಮ ಕೃಷಿ ಸಮಸ್ಯೆಯನ್ನು ತಿಳಿಸಿ.",
+ "te-IN":"కృషిసేతు AI కి స్వాగతం. మీ వ్యవసాయ సమస్యను చెప్పండి.",
+ "ta-IN":"கிருஷிசேது AI-க்கு வரவேற்கிறோம். உங்கள் விவசாயப் பிரச்சினையைச் சொல்லுங்கள்.",
+ "hi-IN":"कृषिसेतु AI में आपका स्वागत है। कृपया अपनी खेती की समस्या बताएं।",
+ "ml-IN":"കൃഷിസേതു AI-യിലേക്ക് സ്വാഗതം. നിങ്ങളുടെ കൃഷി പ്രശ്നം പറയൂ."
+ };
+ lastCallReply=greetings[lang]||greetings["en-IN"];
+ document.getElementById("callReply").textContent=lastCallReply;
+ speakText(lastCallReply,lang);
+}
+
+function repeatCallReply(){
+ if(lastCallReply)speakText(lastCallReply,document.getElementById("callLanguage").value);
+}
+
+function endCall(){
+ callActive=false;
+ callAnswered=false;
+ speechSynthesis.cancel();
+ document.getElementById("callStatus").textContent="Call ended";
+ document.getElementById("callPrompt").textContent="Thank you for trying the KrishiSetu AI demo";
+ document.getElementById("callConversation").classList.add("hidden");
+ document.getElementById("answerCall").classList.add("hidden");
+ document.getElementById("endCall").classList.add("hidden");
+ document.getElementById("startCall").classList.remove("hidden");
+}
+</script>
 </body>
 </html>
