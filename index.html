@@ -101,6 +101,17 @@ footer{text-align:center;background:#155d36;color:white;padding:20px;margin-top:
 </footer>
 
 <script>
+const REPORTS_API_URL = ""https://script.google.com/macros/s/AKfycbzzY1fIXxFgboMpsCd8YoXQHgS6Ooxt0_2IfHo_GXzC-SUMHT7AKBunVKCNEVFTrPKZ/exec;
+async function loadFarmerReports() {
+  try {
+    const response = await fetch(REPORTS_API_URL);
+    const data = await response.json();
+
+    console.log("Farmer reports:", data.reports);
+  } catch (error) {
+    console.log("Unable to load farmer reports:", error);
+  }
+}
 function addMessage(message,type){
 const chat=document.getElementById("chat");
 const item=document.createElement("div");
@@ -173,6 +184,7 @@ document.getElementById("voiceStatus").textContent="Voice input ended.";
 };
 recognition.start();
 }
+loadFarmerReports();
 </script>
 
 </body>
