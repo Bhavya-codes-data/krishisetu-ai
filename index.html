@@ -17,8 +17,8 @@ section{background:white;padding:20px;margin:18px 0;border-radius:14px;box-shado
 h2{color:#155d36}
 .hero{text-align:center;background:#e5f2df}
 .hero h2{font-size:26px}
-.btn{display:inline-block;background:#187442;color:white;padding:12px 18px;border:0;border-radius:8px;text-decoration:none;font-weight:bold;cursor:pointer}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #cbd8cb;border-radius:8px;font-size:16px}
+.btn{display:inline-block;background:#187442;color:white;padding:12px 18px;border:0;border-radius:8px;text-decoration:none;font-weight:bold;cursor:pointer;margin:4px}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #cbd8cb;border-radius:8px;font-size:16px}
 #chat{height:220px;overflow:auto;background:#f5f8f3;padding:12px;border-radius:8px;margin:12px 0}
 .msg{padding:10px;margin:8px 0;border-radius:9px;line-height:1.4}
 .user{background:#dcefdc;text-align:right}
@@ -70,7 +70,7 @@ footer{text-align:center;background:#155d36;color:white;padding:20px;margin-top:
 </select>
 
 <div id="chat">
-<div class="msg bot">Welcome to KrishiSetu AI! This is an early assistant demo. Type or speak a farming question to try it.</div>
+<div class="msg bot">Welcome to KrishiSetu AI! Type or speak a farming question to try this demo.</div>
 </div>
 
 <input id="question" type="text" placeholder="Type your farming question...">
@@ -78,7 +78,7 @@ footer{text-align:center;background:#155d36;color:white;padding:20px;margin-top:
 <button class="btn" onclick="startVoice()">🎤 Speak</button>
 
 <p class="small" id="voiceStatus">Voice input depends on your browser and device support.</p>
-<p class="small">Demo notice: Replies are basic examples, not live AI-generated advice. Real AI answers and a farmer helpline are planned for future development.</p>
+<p class="small">Demo notice: Replies are sample guidance, not live AI-generated advice.</p>
 </section>
 
 <section>
@@ -101,92 +101,172 @@ footer{text-align:center;background:#155d36;color:white;padding:20px;margin-top:
 </footer>
 
 <script>
-const REPORTS_API_URL = ""https://script.google.com/macros/s/AKfycbzzY1fIXxFgboMpsCd8YoXQHgS6Ooxt0_2IfHo_GXzC-SUMHT7AKBunVKCNEVFTrPKZ/exec;
-async function loadFarmerReports() {
-  try {
-    const response = await fetch(REPORTS_API_URL);
-    const data = await response.json();
+const REPORTS_API_URL = "https://script.google.com/macros/s/AKfycbzzY1fIXxFgboMpsCd8YoXQHgS6Ooxt0_2IfHo_GXzC-SUMHT7AKBunVKCNEVFTrPKZ/exec";
 
-    console.log("Farmer reports:", data.reports);
-  } catch (error) {
-    console.log("Unable to load farmer reports:", error);
+let farmerReports = [];
+
+async function loadFarmerReports(){
+  try{
+    const response = await fetch(REPORTS_API_URL);
+    if(!response.ok) throw new Error("Could not load reports");
+    const data = await response.json();
+    farmerReports = Array.isArray(data.reports) ? data.reports : [];
+    console.log("Farmer reports loaded:", farmerReports.length);
+  }catch(error){
+    console.log("Farmer reports are not available:", error);
   }
 }
+
 function addMessage(message,type){
-const chat=document.getElementById("chat");
-const item=document.createElement("div");
-item.className="msg "+type;
-item.textContent=message;
-chat.appendChild(item);
-chat.scrollTop=chat.scrollHeight;
+  const chat = document.getElementById("chat");
+  const item = document.createElement("div");
+  item.className = "msg " + type;
+  item.textContent = message;
+  chat.appendChild(item);
+  chat.scrollTop = chat.scrollHeight;
 }
+
 function getReply(message){
-const text=message.toLowerCase();
+  const text = message.toLowerCase();
+  const lang = document.getElementById("language").value;
 
-if(text.includes("water"))
-return "We understand your water problem. We aim to provide local water availability information.";
+  const replies = {
+    "en-IN":{
+      water:"Water shortage is an important farming concern. Please share your village name through our registration form so our team can understand the issue.",
+      rain:"Rainfall information helps farmers plan agricultural activities. Please check local weather updates before making farming decisions.",
+      crop:"Please describe your crop problem and share it through the registration form. This demo cannot diagnose crop diseases.",
+      storage:"We understand storage is a concern. Our team can review your reported storage needs.",
+      market:"Market prices can vary by location and date. Please check the latest local market information before selling.",
+      general:"Thank you for contacting KrishiSetu AI. Please share more details through our farmer registration form."
+    },
+    "kn-IN":{
+      water:"ನೀರಿನ ಕೊರತೆ ಕೃಷಿಯಲ್ಲಿ ಪ್ರಮುಖ ಸಮಸ್ಯೆಯಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಗ್ರಾಮದ ವಿವರಗಳನ್ನು ನೋಂದಣಿ ಫಾರ್ಮ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ.",
+      rain:"ಮಳೆಯ ಮಾಹಿತಿ ರೈತರಿಗೆ ಕೃಷಿ ಯೋಜನೆ ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಸ್ಥಳೀಯ ಹವಾಮಾನ ಮಾಹಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.",
+      crop:"ನಿಮ್ಮ ಬೆಳೆ ಸಮಸ್ಯೆಯನ್ನು ನೋಂದಣಿ ಫಾರ್ಮ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ. ಈ ಡೆಮೊ ರೋಗವನ್ನು ಪತ್ತೆಹಚ್ಚುವುದಿಲ್ಲ.",
+      storage:"ಬೆಳೆ ಸಂಗ್ರಹಣೆ ಸಮಸ್ಯೆಯನ್ನು ನಾವು ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೇವೆ. ದಯವಿಟ್ಟು ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.",
+      market:"ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕದ ಪ್ರಕಾರ ಬದಲಾಗುತ್ತವೆ. ಇತ್ತೀಚಿನ ಸ್ಥಳೀಯ ಬೆಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+      general:"ಕೃಷಿಸೇತು AI ಸಂಪರ್ಕಿಸಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ದಯವಿಟ್ಟು ನೋಂದಣಿ ಫಾರ್ಮ್‌ನಲ್ಲಿ ಹೆಚ್ಚಿನ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ."
+    },
+    "te-IN":{
+      water:"నీటి కొరత వ్యవసాయంలో ముఖ్యమైన సమస్య. దయచేసి మీ గ్రామ వివరాలను నమోదు ఫారమ్‌లో పంచుకోండి.",
+      rain:"వర్షపాతం సమాచారం రైతులకు వ్యవసాయ ప్రణాళికలో సహాయపడుతుంది. స్థానిక వాతావరణ సమాచారాన్ని పరిశీలించండి.",
+      crop:"మీ పంట సమస్యను నమోదు ఫారమ్‌లో వివరించండి. ఈ డెమో పంట వ్యాధులను నిర్ధారించదు.",
+      storage:"పంట నిల్వ సమస్యను మేము అర్థం చేసుకున్నాము. దయచేసి వివరాలను పంచుకోండి.",
+      market:"మార్కెట్ ధరలు ప్రాంతం మరియు తేదీని బట్టి మారుతాయి. తాజా స్థానిక ధరలను తనిఖీ చేయండి.",
+      general:"KrishiSetu AIని సంప్రదించినందుకు ధన్యవాదాలు. దయచేసి నమోదు ఫారమ్‌లో మరిన్ని వివరాలు ఇవ్వండి."
+    },
+    "ta-IN":{
+      water:"தண்ணீர் பற்றாக்குறை விவசாயத்தில் முக்கியமான பிரச்சினை. உங்கள் கிராம விவரங்களை பதிவு படிவத்தில் பகிரவும்.",
+      rain:"மழை தகவல் விவசாய திட்டமிடலுக்கு உதவும். உள்ளூர் வானிலை தகவலை சரிபார்க்கவும்.",
+      crop:"உங்கள் பயிர் பிரச்சினையை பதிவு படிவத்தில் பகிரவும். இந்த டெமோ நோயை கண்டறியாது.",
+      storage:"பயிர் சேமிப்பு பிரச்சினையை நாங்கள் புரிந்துகொள்கிறோம். விவரங்களை பகிரவும்.",
+      market:"சந்தை விலைகள் இடம் மற்றும் தேதியைப் பொறுத்து மாறும். சமீபத்திய உள்ளூர் விலைகளை சரிபார்க்கவும்.",
+      general:"KrishiSetu AIயை தொடர்புகொண்டதற்கு நன்றி. பதிவு படிவத்தில் கூடுதல் விவரங்களை பகிரவும்."
+    },
+    "hi-IN":{
+      water:"पानी की कमी खेती की एक महत्वपूर्ण समस्या है। कृपया अपने गाँव की जानकारी पंजीकरण फॉर्म में दें।",
+      rain:"बारिश की जानकारी किसानों को खेती की योजना बनाने में मदद करती है। स्थानीय मौसम जानकारी देखें।",
+      crop:"अपनी फसल की समस्या पंजीकरण फॉर्म में बताएं। यह डेमो बीमारी की पहचान नहीं करता।",
+      storage:"हम फसल भंडारण की समस्या समझते हैं। कृपया अधिक जानकारी साझा करें।",
+      market:"बाजार भाव स्थान और तारीख के अनुसार बदलते हैं। नवीनतम स्थानीय भाव जाँचें।",
+      general:"KrishiSetu AI से संपर्क करने के लिए धन्यवाद। कृपया पंजीकरण फॉर्म में अधिक जानकारी दें।"
+    },
+    "ml-IN":{
+      water:"ജലക്ഷാമം കൃഷിയിലെ പ്രധാന പ്രശ്നമാണ്. നിങ്ങളുടെ ഗ്രാമത്തിന്റെ വിവരങ്ങൾ രജിസ്ട്രേഷൻ ഫോമിൽ നൽകുക.",
+      rain:"മഴയുടെ വിവരം കൃഷി ആസൂത്രണം ചെയ്യാൻ സഹായിക്കുന്നു. പ്രാദേശിക കാലാവസ്ഥ പരിശോധിക്കുക.",
+      crop:"നിങ്ങളുടെ വിള പ്രശ്നം രജിസ്ട്രേഷൻ ഫോമിൽ പങ്കിടുക. ഈ ഡെമോ രോഗനിർണയം നടത്തുന്നില്ല.",
+      storage:"വിള സംഭരണ പ്രശ്നം ഞങ്ങൾ മനസ്സിലാക്കുന്നു. കൂടുതൽ വിവരങ്ങൾ പങ്കിടുക.",
+      market:"വിപണി വിലകൾ സ്ഥലവും തീയതിയും അനുസരിച്ച് മാറും. ഏറ്റവും പുതിയ പ്രാദേശിക വില പരിശോധിക്കുക.",
+      general:"KrishiSetu AIയെ സമീപിച്ചതിന് നന്ദി. രജിസ്ട്രേഷൻ ഫോമിൽ കൂടുതൽ വിവരങ്ങൾ നൽകുക."
+    }
+  };
 
-if(text.includes("rain"))
-return "Rainfall information can help farmers plan farming activities.";
+  let topic = "general";
 
-if(text.includes("storage"))
-return "We aim to help farmers find suitable agricultural storage information.";
+  if(/water|నీరు|నీటి|ನೀರು|ನೀರಿನ|தண்ணீர்|நீர்|पानी|जल|വെള്ളം|ജലം/i.test(text)){
+    topic = "water";
+  }else if(/rain|వర్షం|వర్ష|ಮಳೆ|மழை|बारिश|वर्षा|മഴ/i.test(text)){
+    topic = "rain";
+  }else if(/crop|disease|పంట|వ్యాధి|ಬೆಳೆ|ರೋಗ|பயிர்|நோய்|फसल|रोग|വിള|രോഗം/i.test(text)){
+    topic = "crop";
+  }else if(/storage|సంగ్రహ|నిల్వ|ಸಂಗ್ರಹ|ಸಂಗ್ರಹಣೆ|சேமிப்பு|भंडारण|சேமிப்பு|സംഭരണം/i.test(text)){
+    topic = "storage";
+  }else if(/price|market|ధర|మార్కెట్|ಬೆಲೆ|ಮಾರುಕಟ್ಟೆ|விலை|சந்தை|भाव|बाजार|വില|വിപണി/i.test(text)){
+    topic = "market";
+  }
 
-if(text.includes("price") || text.includes("market"))
-return "Market price information can help farmers make better selling decisions.";
-
-if(text.includes("crop") || text.includes("disease"))
-return "Please share your crop problem through our registration form so our team can understand your concern.";
-
-return "Thank you for sharing your farming problem. Our team can review your concern through the registration form.";
+  return replies[lang][topic];
 }
+
 function sendMessage(){
-const input=document.getElementById("question");
-const message=input.value.trim();
-if(!message)return;
-addMessage(message,"user");
-const reply=getReply(message);
-addMessage(reply,"bot");
-speak(reply);
-input.value="";
+  const input = document.getElementById("question");
+  const message = input.value.trim();
+
+  if(!message) return;
+
+  addMessage(message,"user");
+
+  const reply = getReply(message);
+  addMessage(reply,"bot");
+  speak(reply);
+
+  input.value = "";
 }
 
 function speak(message){
-if(!("speechSynthesis" in window))return;
-window.speechSynthesis.cancel();
-const speech=new SpeechSynthesisUtterance(message);
-speech.lang=document.getElementById("language").value;
-window.speechSynthesis.speak(speech);
+  if(!("speechSynthesis" in window)){
+    document.getElementById("voiceStatus").textContent =
+      "Speech output is not supported in this browser.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(message);
+  speech.lang = document.getElementById("language").value;
+  window.speechSynthesis.speak(speech);
 }
 
 function startVoice(){
-const Recognition=window.SpeechRecognition || window.webkitSpeechRecognition;
-if(!Recognition){
-document.getElementById("voiceStatus").textContent="Voice input is not supported in this browser. Please type your question instead.";
-return;
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if(!Recognition){
+    document.getElementById("voiceStatus").textContent =
+      "Voice input is not supported. Please type your question.";
+    return;
+  }
+
+  const recognition = new Recognition();
+  recognition.lang = document.getElementById("language").value;
+
+  recognition.onstart = function(){
+    document.getElementById("voiceStatus").textContent =
+      "Listening... Speak now.";
+  };
+
+  recognition.onresult = function(event){
+    document.getElementById("question").value =
+      event.results[0][0].transcript;
+    document.getElementById("voiceStatus").textContent =
+      "Speech captured. Tap Send Message.";
+  };
+
+  recognition.onerror = function(){
+    document.getElementById("voiceStatus").textContent =
+      "Could not capture speech. Please try again or type your question.";
+  };
+
+  recognition.onend = function(){
+    if(document.getElementById("voiceStatus").textContent === "Listening... Speak now."){
+      document.getElementById("voiceStatus").textContent = "Voice input ended.";
+    }
+  };
+
+  recognition.start();
 }
-const recognition=new Recognition();
-recognition.lang=document.getElementById("language").value;
-recognition.onstart=()=>{
-document.getElementById("voiceStatus").textContent="Listening... Speak now.";
-};
-recognition.onresult=(event)=>{
-document.getElementById("question").value=event.results[0][0].transcript;
-document.getElementById("voiceStatus").textContent="Your speech was captured. Tap Send Message.";
-};
-recognition.onerror=()=>{
-document.getElementById("voiceStatus").textContent="Could not capture speech. Please try again or type your question.";
-};
-recognition.onend=()=>{
-if(document.getElementById("voiceStatus").textContent==="Listening... Speak now."){
-document.getElementById("voiceStatus").textContent="Voice input ended.";
-}
-};
-recognition.start();
-}
+
 loadFarmerReports();
 </script>
 
 </body>
 </html>
-<!-- KrishiSetu AI website update -->
